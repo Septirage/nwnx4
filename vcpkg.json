@@ -1,7 +1,7 @@
 {
   "name": "nwnx4",
   "version-string": "0.1.0",
-  "builtin-baseline": "1d5f3adf598a877c6870dc37b80b453f4c74d462",
+  "builtin-baseline": "c8696863d371ab7f46e213d8f5ca923c4aef2a00",
   "dependencies": [
     "cryptopp",
     "detours",
