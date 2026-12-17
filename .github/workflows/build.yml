@@ -241,8 +241,9 @@ jobs:
           cd /c/nwnx4_user/
           echo "> $(date --rfc-3339=seconds --utc) Start NWNX4"
 
-          # Start NWNX4_Controller.exe with admin privileges
-          powershell -Command "Start-Process ../nwnx4/NWNX4_Controller.exe -ArgumentList '-verbose','-interactive' -Verb RunAs"
+          # The runner is already elevated, so start the controller directly to keep its console
+          # output. The pipe keeps stdin open: -interactive stops as soon as stdin is closed
+          sleep 600 2> /dev/null | ../nwnx4/NWNX4_Controller.exe -verbose -interactive > nwnx_console.txt 2>&1 &
 
           sleep 20
           echo "> $(date --rfc-3339=seconds --utc) Check NWNX4"
@@ -265,6 +266,10 @@ jobs:
 
           # Stop processes if still running
           taskkill //IM nwn2server.exe //IM NWNX4_Controller.exe //F ||true
+
+          echo "======================================== nwnx_console.txt"
+          head -n 200 nwnx_console.txt
+          echo "========================================"
 
           exit $RES
 
